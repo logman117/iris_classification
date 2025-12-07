@@ -54,7 +54,8 @@ Classifies iris flowers into three species (Setosa, Versicolor, Virginica) based
 │   ├── test_preprocessing.py # 15+ preprocessing tests
 │   ├── test_model.py         # 25+ model tests
 │   ├── test_evaluation.py    # 20+ evaluation tests
-│   └── test_optimizer.py     # 25+ optimization tests
+│   ├── test_optimizer.py     # 25+ optimization tests
+│   └── test_overfitting.py   # 19 overfitting detection tests
 ├── src/                      # Source modules
 │   ├── __init__.py
 │   ├── data_loader.py        # Data loading utilities
@@ -225,6 +226,58 @@ The test suite covers:
 - Parameter bounds validation
 - Visualization generation
 - Parallel optimization
+
+### Overfitting Detection Tests (`test_overfitting.py`)
+- Train/test accuracy gap validation (<10% gap required)
+- Cross-validation variance checks (<5% std required)
+- Learning curve convergence analysis
+- Model stability across random seeds
+- Regularization impact verification
+- Generalization gap monitoring
+
+---
+
+## Overfitting Prevention
+
+This project includes **19 dedicated overfitting detection tests** to ensure models generalize well:
+
+### Key Overfitting Checks
+
+| Check | Threshold | Purpose |
+|-------|-----------|---------|
+| Train/Test Gap | < 10% | Ensures model doesn't memorize training data |
+| CV Std Deviation | < 5% | Ensures stable performance across folds |
+| Learning Curve Convergence | Gap < 8% | Verifies train/val curves converge |
+| Multi-Seed Stability | Std < 8% | Ensures results aren't seed-dependent |
+
+### Why High Accuracy is Valid for Iris
+
+The Iris dataset achieves 95-100% accuracy legitimately because:
+1. **Well-separated classes**: Setosa is linearly separable from others
+2. **Clean data**: No missing values, no noise
+3. **Discriminative features**: Petal measurements strongly predict species
+4. **Small dataset**: 150 samples with clear structure
+
+### Overfitting Detection Code
+
+```python
+# Train/test gap check
+train_acc = (clf.predict(X_train) == y_train).mean()
+test_acc = (clf.predict(X_test) == y_test).mean()
+gap = train_acc - test_acc
+assert gap < 0.10, f"Overfitting: train={train_acc:.3f}, test={test_acc:.3f}"
+
+# CV stability check
+cv_scores = cross_val_score(model, X, y, cv=5)
+assert cv_scores.std() < 0.05, f"High variance: std={cv_scores.std():.3f}"
+```
+
+### Why We Don't Use CNNs for Iris
+
+CNNs are for **image data** (2D spatial patterns). Iris is **tabular data** (4 numeric features):
+- No spatial relationships between features
+- No hierarchical patterns to learn
+- Traditional ML (SVM, RF, LR) are optimal for this data type
 
 ---
 
