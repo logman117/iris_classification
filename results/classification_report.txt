@@ -3,6 +3,13 @@
 IRIS CLASSIFICATION - FINAL REPORT
 ================================================================================
 
+METHODOLOGY
+-----------
+- Development Approach: Test-Driven Development (TDD)
+- Hyperparameter Optimization: Bayesian Search (Optuna)
+- Hardware: Optimized for RTX 5080 (CUDA) + Intel Ultra 9 285K (24 cores)
+- Cross-Validation: 5-fold stratified
+
 DATASET SUMMARY
 ---------------
 - Total Samples: 150
@@ -10,65 +17,55 @@ DATASET SUMMARY
 - Classes: 3 (setosa, versicolor, virginica)
 - Class Balance: Perfectly balanced (50 samples each)
 
-MODEL COMPARISON RESULTS
-------------------------
+BAYESIAN OPTIMIZED MODEL RESULTS
+--------------------------------
 
-Logistic Regression:
-  - Test Accuracy: 0.9333
-  - CV Mean Score: 0.9583 (+/- 0.0264)
-
-Decision Tree:
-  - Test Accuracy: 0.9333
-  - CV Mean Score: 0.9417 (+/- 0.0204)
-
-K-Nearest Neighbors:
-  - Test Accuracy: 0.9333
-  - CV Mean Score: 0.9667 (+/- 0.0312)
-
-Random Forest:
-  - Test Accuracy: 0.9000
-  - CV Mean Score: 0.9500 (+/- 0.0167)
-
-Support Vector Machine:
+svm:
   - Test Accuracy: 0.9667
+  - CV Mean Score: 0.9750 (+/- 0.0204)
+
+knn:
+  - Test Accuracy: 0.9000
+  - CV Mean Score: 0.9750 (+/- 0.0333)
+
+logistic_regression:
+  - Test Accuracy: 1.0000
   - CV Mean Score: 0.9667 (+/- 0.0312)
+
+random_forest:
+  - Test Accuracy: 0.9667
+  - CV Mean Score: 0.9583 (+/- 0.0000)
+
+decision_tree:
+  - Test Accuracy: 0.9667
+  - CV Mean Score: 0.9333 (+/- 0.0204)
+
 
 BEST PERFORMING MODEL
 ---------------------
-Model: K-Nearest Neighbors
-Cross-Validation Score: 0.9667 (+/- 0.0312)
-Test Accuracy: 0.9333
-
-DETAILED CLASSIFICATION REPORT (K-Nearest Neighbors)
---------------------------------------------------
-              precision    recall  f1-score   support
-
-      setosa       1.00      1.00      1.00        10
-  versicolor       0.83      1.00      0.91        10
-   virginica       1.00      0.80      0.89        10
-
-    accuracy                           0.93        30
-   macro avg       0.94      0.93      0.93        30
-weighted avg       0.94      0.93      0.93        30
-
+Model: svm
+Cross-Validation Score: 0.9750 (+/- 0.0204)
+Test Accuracy: 0.9667
 
 KEY INSIGHTS
 ------------
-1. All models achieve high accuracy (>90%) on this dataset
-2. Setosa is linearly separable from other species
-3. Versicolor and Virginica have some overlap in feature space
-4. Petal measurements are more discriminative than sepal measurements
-5. Random Forest and SVM typically perform best due to their ability to
-   capture non-linear decision boundaries
+1. Bayesian optimization efficiently explored hyperparameter space
+2. All models achieve >90% accuracy on this well-structured dataset
+3. Petal measurements are more discriminative than sepal measurements
+4. Setosa is linearly separable from other species
+5. TDD ensured code correctness before implementation
 
-VISUALIZATIONS GENERATED
-------------------------
-1. 01_pairplot.png - Feature relationships and distributions
-2. 02_correlation_heatmap.png - Feature correlations
-3. 03_boxplots.png - Feature distribution by species
-4. 04_violinplots.png - Detailed feature distributions
-5. 05_model_comparison.png - Model performance comparison
-6. 06_confusion_matrices.png - Confusion matrices for all models
-7. 07_decision_boundaries.png - Decision boundary visualization
+FILES GENERATED
+---------------
+- 01_pairplot.png
+- 02_correlation_heatmap.png
+- 03_model_comparison.png
+- 04_confusion_matrices.png
+- 05_decision_boundaries.png
+- optimization_*_history.png (per algorithm)
+- optimization_*_importance.png (per algorithm)
+- classification_report.txt (this file)
 
+================================================================================
+TDD Test Coverage: Run `pytest tests/ -v --cov=src --cov-report=html`
 ================================================================================

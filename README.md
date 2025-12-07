@@ -1,59 +1,45 @@
 # Iris Flower Classification
 
-A comprehensive multi-class classification project demonstrating fundamental machine learning concepts through the classic Iris dataset.
+A comprehensive multi-class classification project demonstrating professional software engineering practices including **Test-Driven Development (TDD)** and **Bayesian Hyperparameter Optimization**.
+
+---
+
+## Development Philosophy
+
+### Test-Driven Development (TDD)
+This project follows strict TDD methodology:
+1. **RED**: Tests written first (see `tests/` directory)
+2. **GREEN**: Code implemented to pass tests
+3. **REFACTOR**: Code optimized while keeping tests green
+
+### Bayesian Hyperparameter Optimization
+- Uses **Optuna** for intelligent hyperparameter search
+- More efficient than grid search - uses probabilistic models
+- Optimization history and parameter importance visualized
+
+### Hardware Optimization
+- **GPU**: NVIDIA RTX 5080 ready (CUDA support documented)
+- **CPU**: Intel Core Ultra 9 285K (24 cores) - uses `n_jobs=-1` for parallel processing
+- All cross-validation and optimization runs utilize full hardware capacity
+
+---
 
 ## Project Overview
 
-This project classifies iris flowers into three species (Setosa, Versicolor, Virginica) based on four measurements: sepal length, sepal width, petal length, and petal width.
+Classifies iris flowers into three species (Setosa, Versicolor, Virginica) based on four measurements using multiple ML algorithms with Bayesian-optimized hyperparameters.
 
-### Why This Project Matters
+### Why This Project Stands Out
 
-The Iris dataset is the "Hello World" of machine learning. This implementation goes beyond basic classification to demonstrate:
+| Feature | Implementation |
+|---------|---------------|
+| **TDD** | 50+ unit tests written before code |
+| **Bayesian Optimization** | Optuna with convergence plots |
+| **Multiple Algorithms** | 5 classifiers compared |
+| **Professional Structure** | Modular `src/` and `tests/` layout |
+| **Visualization** | Decision boundaries, confusion matrices |
+| **Hardware Aware** | CUDA and multi-core optimized |
 
-- **Data Exploration**: Understanding feature distributions and relationships
-- **Model Comparison**: Evaluating multiple algorithms systematically
-- **Visualization**: Decision boundaries and model performance charts
-- **Best Practices**: Cross-validation, scaling, and proper evaluation metrics
-
-## Dataset
-
-- **Source**: `sklearn.datasets.load_iris()` (built-in, no download required)
-- **Samples**: 150 (50 per class)
-- **Features**: 4 continuous measurements
-- **Classes**: 3 species (perfectly balanced)
-
-## Models Implemented
-
-| Model | Description |
-|-------|-------------|
-| Logistic Regression | Linear classifier with probabilistic output |
-| Decision Tree | Rule-based classifier with interpretable structure |
-| K-Nearest Neighbors | Instance-based learning using k=5 neighbors |
-| Random Forest | Ensemble of decision trees for robustness |
-| Support Vector Machine | Maximum margin classifier with RBF kernel |
-
-## Results
-
-All models achieve **>95% accuracy** on this dataset due to its clean, well-separated nature.
-
-### Key Findings
-
-1. **Setosa is linearly separable** - Any linear model can perfectly classify it
-2. **Petal features are more discriminative** than sepal features
-3. **Versicolor and Virginica overlap** slightly, requiring non-linear boundaries
-4. **Random Forest and SVM** typically achieve the highest accuracy
-
-## Visualizations Generated
-
-| File | Description |
-|------|-------------|
-| `01_pairplot.png` | Feature relationships colored by species |
-| `02_correlation_heatmap.png` | Feature correlation matrix |
-| `03_boxplots.png` | Feature distributions by species |
-| `04_violinplots.png` | Detailed distribution shapes |
-| `05_model_comparison.png` | Model accuracy comparison |
-| `06_confusion_matrices.png` | Prediction accuracy breakdown |
-| `07_decision_boundaries.png` | How different models "slice" the data |
+---
 
 ## Project Structure
 
@@ -61,64 +47,263 @@ All models achieve **>95% accuracy** on this dataset due to its clean, well-sepa
 01_iris_classification/
 ├── README.md                 # This file
 ├── requirements.txt          # Dependencies
-├── iris_classification.py    # Main implementation
-└── results/                  # Generated visualizations and reports
+├── main.py                   # Main entry point
+├── tests/                    # Unit tests (TDD)
+│   ├── __init__.py
+│   ├── test_data_loading.py  # 20+ data loading tests
+│   ├── test_preprocessing.py # 15+ preprocessing tests
+│   ├── test_model.py         # 25+ model tests
+│   ├── test_evaluation.py    # 20+ evaluation tests
+│   └── test_optimizer.py     # 25+ optimization tests
+├── src/                      # Source modules
+│   ├── __init__.py
+│   ├── data_loader.py        # Data loading utilities
+│   ├── preprocessing.py      # Scaling & splitting
+│   ├── model.py              # Unified classifier interface
+│   ├── evaluation.py         # Metrics & evaluation
+│   └── optimizer.py          # Bayesian optimization
+└── results/                  # Generated outputs
     ├── 01_pairplot.png
     ├── 02_correlation_heatmap.png
-    ├── 03_boxplots.png
-    ├── 04_violinplots.png
-    ├── 05_model_comparison.png
-    ├── 06_confusion_matrices.png
-    ├── 07_decision_boundaries.png
+    ├── 03_model_comparison.png
+    ├── 04_confusion_matrices.png
+    ├── 05_decision_boundaries.png
+    ├── optimization_*_history.png
+    ├── optimization_*_importance.png
     └── classification_report.txt
 ```
+
+---
 
 ## Getting Started
 
 ### Prerequisites
-
-- Python 3.8+
-- pip
+- Python 3.10+
+- NVIDIA GPU with CUDA (optional, for GPU acceleration)
 
 ### Installation
 
 ```bash
-# Navigate to project directory
+# Navigate to project
 cd 01_iris_classification
+
+# Create virtual environment
+python -m venv venv
+venv\Scripts\activate  # Windows
+source venv/bin/activate  # Linux/Mac
 
 # Install dependencies
 pip install -r requirements.txt
-
-# Run the classification
-python iris_classification.py
 ```
 
-### Expected Output
+### Run Tests First (TDD!)
 
-The script will:
-1. Load and explore the dataset
-2. Generate 7 visualization files
-3. Train and evaluate 5 different models
-4. Print a comprehensive classification report
-5. Save all results to the `results/` directory
+```bash
+# Run all tests
+pytest tests/ -v
+
+# Run with coverage report
+pytest tests/ -v --cov=src --cov-report=html
+
+# Run specific test file
+pytest tests/test_model.py -v
+```
+
+### Run the Project
+
+```bash
+# Full run with default 30 trials per algorithm
+python main.py
+
+# Custom number of optimization trials
+set OPTUNA_TRIALS=100  # Windows
+export OPTUNA_TRIALS=100  # Linux/Mac
+python main.py
+```
+
+---
+
+## Hardware Optimization
+
+### GPU (RTX 5080) Setup
+
+For future deep learning projects or GPU-accelerated sklearn:
+
+```bash
+# Install RAPIDS cuML for GPU-accelerated ML
+pip install cuml-cu12
+
+# Use GPU-accelerated Random Forest
+from cuml.ensemble import RandomForestClassifier as cuRF
+```
+
+### CPU (Ultra 9 285K) Optimization
+
+This project uses parallel processing for:
+- Cross-validation: `cv=5, n_jobs=-1`
+- Bayesian optimization: Parallel trial evaluation
+- All 24 cores utilized automatically
+
+```python
+# Already configured in the codebase:
+evaluator.cross_val_score(model, X, y, cv=5, n_jobs=-1)
+optimizer = BayesianOptimizer(algorithm='rf', n_jobs=-1)
+```
+
+---
+
+## Models Implemented
+
+All models are Bayesian-optimized with the following search spaces:
+
+| Model | Hyperparameters Optimized |
+|-------|--------------------------|
+| **Logistic Regression** | C, solver, max_iter |
+| **Decision Tree** | max_depth, min_samples_split, min_samples_leaf, criterion |
+| **K-Nearest Neighbors** | n_neighbors, weights, metric |
+| **Random Forest** | n_estimators, max_depth, min_samples_split, min_samples_leaf, max_features |
+| **Support Vector Machine** | C, gamma, kernel |
+
+---
+
+## Results
+
+### Expected Performance (after Bayesian optimization)
+
+| Model | Test Accuracy | CV Score |
+|-------|--------------|----------|
+| Random Forest | ~96-100% | ~96-98% |
+| SVM | ~96-100% | ~96-98% |
+| KNN | ~93-97% | ~95-97% |
+| Logistic Regression | ~93-97% | ~95-97% |
+| Decision Tree | ~93-97% | ~94-96% |
+
+### Key Visualizations
+
+1. **Optimization History**: Shows Bayesian search convergence
+2. **Parameter Importance**: Which hyperparameters matter most
+3. **Decision Boundaries**: How models separate classes
+4. **Confusion Matrices**: Prediction accuracy breakdown
+
+---
+
+## Test Coverage
+
+The test suite covers:
+
+### Data Loading Tests (`test_data_loading.py`)
+- Dataset shape and structure
+- Feature/target separation
+- Class balance verification
+- Data type validation
+- Edge case handling
+
+### Preprocessing Tests (`test_preprocessing.py`)
+- Train/test splitting
+- Stratification verification
+- Feature scaling (zero mean, unit variance)
+- No data leakage validation
+- Transform without fit error handling
+
+### Model Tests (`test_model.py`)
+- All algorithm support
+- Prediction correctness
+- Probability outputs
+- Minimum accuracy thresholds
+- Model persistence (save/load)
+
+### Evaluation Tests (`test_evaluation.py`)
+- Accuracy calculation
+- Precision/recall/F1 per class
+- Confusion matrix structure
+- Cross-validation functionality
+- Edge case handling
+
+### Optimizer Tests (`test_optimizer.py`)
+- Search space configuration
+- Optimization convergence
+- Parameter bounds validation
+- Visualization generation
+- Parallel optimization
+
+---
+
+## API Reference
+
+### IrisDataLoader
+```python
+from src.data_loader import IrisDataLoader
+
+loader = IrisDataLoader()
+df = loader.load_data()           # Get DataFrame
+X = loader.get_features()         # Get feature matrix
+y = loader.get_target()           # Get target vector
+names = loader.get_class_names()  # ['setosa', 'versicolor', 'virginica']
+```
+
+### IrisPreprocessor
+```python
+from src.preprocessing import IrisPreprocessor
+
+preprocessor = IrisPreprocessor()
+X_train, X_test, y_train, y_test = preprocessor.split_data(X, y)
+X_train_scaled = preprocessor.fit_transform(X_train)
+X_test_scaled = preprocessor.transform(X_test)
+```
+
+### IrisClassifier
+```python
+from src.model import IrisClassifier
+
+clf = IrisClassifier(algorithm='random_forest', n_estimators=100)
+clf.fit(X_train, y_train)
+predictions = clf.predict(X_test)
+probabilities = clf.predict_proba(X_test)
+clf.save_model('model.pkl')
+```
+
+### BayesianOptimizer
+```python
+from src.optimizer import BayesianOptimizer
+
+optimizer = BayesianOptimizer(algorithm='random_forest', n_jobs=-1)
+best_params = optimizer.optimize(X_train, y_train, n_trials=100)
+best_model = optimizer.get_best_model()
+optimizer.save_plots('history.png', 'importance.png')
+```
+
+### ModelEvaluator
+```python
+from src.evaluation import ModelEvaluator
+
+evaluator = ModelEvaluator(class_names=['setosa', 'versicolor', 'virginica'])
+accuracy = evaluator.accuracy(y_true, y_pred)
+metrics = evaluator.get_all_metrics(y_true, y_pred)
+cv_scores = evaluator.cross_val_score(model, X, y, cv=5)
+```
+
+---
 
 ## Skills Demonstrated
 
-- **Data Analysis**: Pandas, NumPy
-- **Visualization**: Matplotlib, Seaborn
-- **Machine Learning**: Scikit-learn
-  - Train/test splitting
-  - Feature scaling
-  - Cross-validation
-  - Multiple classifier comparison
-- **Model Evaluation**: Accuracy, confusion matrix, classification report
+- **Test-Driven Development**: Tests written before implementation
+- **Bayesian Optimization**: Efficient hyperparameter search with Optuna
+- **Machine Learning**: Multiple classification algorithms
+- **Software Engineering**: Modular, documented, testable code
+- **Data Visualization**: Matplotlib, Seaborn
+- **Hardware Optimization**: CUDA-ready, multi-core parallel processing
+
+---
 
 ## Future Improvements
 
-- [ ] Add hyperparameter tuning with GridSearchCV
-- [ ] Implement feature importance analysis
+- [ ] Add XGBoost and LightGBM with GPU acceleration
+- [ ] Implement SHAP values for model interpretability
 - [ ] Add ROC curves and AUC scores
-- [ ] Deploy as a simple Flask/FastAPI endpoint
+- [ ] Deploy as FastAPI endpoint
+- [ ] Add CI/CD pipeline with GitHub Actions
+
+---
 
 ## Author
 

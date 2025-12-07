@@ -1,5 +1,27 @@
+# Core ML Libraries
 numpy>=1.21.0
 pandas>=1.3.0
 scikit-learn>=1.0.0
+
+# Visualization
 matplotlib>=3.4.0
 seaborn>=0.11.0
+
+# Bayesian Optimization
+optuna>=3.0.0
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Model Persistence
+joblib>=1.1.0
+
+# GPU Support (Optional - for CUDA acceleration)
+# Uncomment if using CUDA-enabled scikit-learn alternatives:
+# cuml-cu12>=24.0.0  # RAPIDS cuML for GPU-accelerated ML
+# xgboost>=2.0.0     # XGBoost with GPU support
+
+# Performance (for Ultra 9 285K multi-core)
+# These are included in scikit-learn but noted for documentation:
+# Uses joblib for parallel processing with n_jobs=-1
