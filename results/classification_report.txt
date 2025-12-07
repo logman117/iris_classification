@@ -1,0 +1,74 @@
+
+================================================================================
+IRIS CLASSIFICATION - FINAL REPORT
+================================================================================
+
+DATASET SUMMARY
+---------------
+- Total Samples: 150
+- Features: 4 (sepal length, sepal width, petal length, petal width)
+- Classes: 3 (setosa, versicolor, virginica)
+- Class Balance: Perfectly balanced (50 samples each)
+
+MODEL COMPARISON RESULTS
+------------------------
+
+Logistic Regression:
+  - Test Accuracy: 0.9333
+  - CV Mean Score: 0.9583 (+/- 0.0264)
+
+Decision Tree:
+  - Test Accuracy: 0.9333
+  - CV Mean Score: 0.9417 (+/- 0.0204)
+
+K-Nearest Neighbors:
+  - Test Accuracy: 0.9333
+  - CV Mean Score: 0.9667 (+/- 0.0312)
+
+Random Forest:
+  - Test Accuracy: 0.9000
+  - CV Mean Score: 0.9500 (+/- 0.0167)
+
+Support Vector Machine:
+  - Test Accuracy: 0.9667
+  - CV Mean Score: 0.9667 (+/- 0.0312)
+
+BEST PERFORMING MODEL
+---------------------
+Model: K-Nearest Neighbors
+Cross-Validation Score: 0.9667 (+/- 0.0312)
+Test Accuracy: 0.9333
+
+DETAILED CLASSIFICATION REPORT (K-Nearest Neighbors)
+--------------------------------------------------
+              precision    recall  f1-score   support
+
+      setosa       1.00      1.00      1.00        10
+  versicolor       0.83      1.00      0.91        10
+   virginica       1.00      0.80      0.89        10
+
+    accuracy                           0.93        30
+   macro avg       0.94      0.93      0.93        30
+weighted avg       0.94      0.93      0.93        30
+
+
+KEY INSIGHTS
+------------
+1. All models achieve high accuracy (>90%) on this dataset
+2. Setosa is linearly separable from other species
+3. Versicolor and Virginica have some overlap in feature space
+4. Petal measurements are more discriminative than sepal measurements
+5. Random Forest and SVM typically perform best due to their ability to
+   capture non-linear decision boundaries
+
+VISUALIZATIONS GENERATED
+------------------------
+1. 01_pairplot.png - Feature relationships and distributions
+2. 02_correlation_heatmap.png - Feature correlations
+3. 03_boxplots.png - Feature distribution by species
+4. 04_violinplots.png - Detailed feature distributions
+5. 05_model_comparison.png - Model performance comparison
+6. 06_confusion_matrices.png - Confusion matrices for all models
+7. 07_decision_boundaries.png - Decision boundary visualization
+
+================================================================================
